@@ -5,47 +5,45 @@ class AppTheme {
 
   static final ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
-    primarySwatch: blueSwatch,
+    colorScheme: ColorScheme.fromSwatch(primarySwatch: blueSwatch).copyWith(
+      secondary: Colors.blueAccent,
+    ),
     scaffoldBackgroundColor: Colors.grey[50],
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.white,
       foregroundColor: Colors.black,
       elevation: 1,
     ),
-    cardTheme: CardThemeData(
+    cardTheme: CardTheme(
       color: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      elevation: 6,
+      elevation: 2,
     ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: blueSwatch,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
+    useMaterial3: true,
   );
 
   static final ThemeData darkTheme = ThemeData(
     brightness: Brightness.dark,
-    primarySwatch: blueSwatch,
+    colorScheme: ColorScheme.fromSwatch(brightness: Brightness.dark, primarySwatch: blueSwatch).copyWith(
+      secondary: Colors.blueAccent,
+    ),
     scaffoldBackgroundColor: Colors.grey[900],
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.black,
       foregroundColor: Colors.white,
       elevation: 1,
     ),
-    cardTheme: CardThemeData(
+    cardTheme: CardTheme(
       color: Colors.grey[850],
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      elevation: 6,
+      elevation: 2,
     ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: blueSwatch,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
+    useMaterial3: true,
   );
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
+import 'package:task6_login/providers/auth_provider.dart';
 import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -14,8 +15,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  final _correctEmail = 'test@test.com';
-  final _correctPassword = '12345';
   bool _isLoading = false;
 
   Future<void> _login() async {
@@ -23,22 +22,19 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() => _isLoading = true);
 
-    await Future.delayed(const Duration(milliseconds: 400)); // small UX delay
-
-    if (_emailController.text.trim() == _correctEmail &&
-        _passwordController.text == _correctPassword) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool('isLoggedIn', true);
-
+    await Future.delayed(const Duration(milliseconds: 200));
+    final auth = context.read<AuthProvider>();
+    try {
+      await auth.login(_emailController.text.trim(), _passwordController.text);
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
-    } else {
+    } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid email or password')),
+        SnackBar(content: Text('Login failed: $e')),
       );
     }
 
@@ -164,8 +160,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       TextButton(
                         onPressed: () {
-                          _emailController.text = 'test@test.com';
-                          _passwordController.text = '12345';
+                          _emailController.text = 'demo@example.com';
+                          _passwordController.text = 'password';
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Demo credentials filled'),
